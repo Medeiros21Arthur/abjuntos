@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Associação Beneficiente - ABJUNTOS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- Variáveis e Reset --- */
+        :root {
+            --primary: #991b1b;
+            --secondary: #dc2626;
+            --accent: #f87171;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --bg-gray: #f9fafb;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-gray);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Navegação --- */
+        nav {
+            background-color: var(--white);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo img { height: 45px; }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        #menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* --- Estrutura de Páginas --- */
+        .page {
+            display: none;
+            padding-top: 80px;
+            flex: 1;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    .page-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+        /* --- Componentes --- */
+        .btn {
+            display: inline-block;
+            
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary { background-color: var(--secondary); color: var(--white); }
+        .btn-primary:hover { background-color: var(--primary); }
+
+        /* --- Grid Seções --- */
+        .hero { padding: 80px 0; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .hero h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 20px; }
+
+        .mission-vision { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 40px 0; }
+        .mv-card { background: white; padding: 30px; border-left: 5px solid var(--secondary); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 40px 0; }
+        .team-member { text-align: center; background: white; padding: 20px; border-radius: 12px; }
+        .team-member img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 4px solid var(--accent); }
+
+        .contact-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; padding: 40px 0; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+
+        /* --- Footer --- */
+        footer { background: #111827; color: white; padding: 60px 0 20px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 50px; }
+        .footer-bottom { border-top: 1px solid #374151; margin-top: 40px; padding-top: 20px; text-align: center; color: #9ca3af; }
+
+        @media (max-width: 768px) {
+            .hero-grid, .mission-vision, .contact-container, .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            #menu-toggle { display: block; }
+            .hero-image { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+                <div class="container">
+                <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'images/logo.png' %}" alt="Logo">
+        </a>
+             </a>     
+             <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Início</a></li>
+            <li><a href="{% url 'reformas' %}">Reformas</a></li>
+            <li><a href="{% url 'cesta' %}">Cesta Básica</a></li>
+            <li><a href="{% url 'contato' %}">Contatos</a></li></ul>
+            <button id="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+ 
+<footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="margin-bottom: 20px;">Associação ABJUNTOS</h3>
+                    <p style="color: #9ca3af;">Uma organização dedicada à união e ao progresso de todos. Juntos somos mais fortes.</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 20px;">Links Rápidos</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="{% url 'home' %}" style="color: #9ca3af; cursor: pointer; text-decoration: none;">Início</a></li>
+                        <li style="margin-bottom: 10px;"><a href="{% url 'reformas' %}" style="color: #9ca3af; cursor: pointer; text-decoration: none;">Reformas</a></li>
+                        <li style="margin-bottom: 10px;"><a href="{% url 'cesta' %}" style="color: #9ca3af; cursor: pointer; text-decoration: none;">Cesta Básica</a></li>
+                        <li style="margin-bottom: 10px;"><a href="{% url 'contato' %}" style="color: #9ca3af; cursor: pointer; text-decoration: none;">Contatos</a></li>
+                    </ul>
+                </div>
+                 </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Associação ABJUNTOS. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Esconder todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Mostrar a página selecionada
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Atualizar links ativos
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.getElementById('link-' + pageId);
+            if(activeLink) activeLink.classList.add('active');
+
+            // Fechar menu mobile
+            document.getElementById('nav-links').classList.remove('active');
+
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Menu Mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Início | ABJUNTOS{% endblock %}
+
+{% block content %}
+
+    <main id="page-home" class="page active">
+        
+        <section class="hero" > 
+            <div class="container"> 
+                <div class="hero-grid">
+                    <div>
+                        <h1>Juntando Pessoas para ajudar outras pessoas</h1>
+
+                        <p style="font-size: 1.2rem; margin-bottom: 30px;"> Muitos são os desafios, e sabemos que existem condições básicas, para a sobrevivência e para uma vida digna, por isso não podemos continuar ignorando que existem pessoas que precisam de nossa ajuda, são pessoas que não se negam ao trabalho, mas, que por motivos variados, estão passando por verdadeiras lacunas em suas vidas.</p>
+                        
+                    </div>
+                    <div class="hero-image">
+                        <img src="{% static 'images/logobranca.png' %}" alt="Comunidade">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quem-somos" class="container" style="padding: 80px 0;">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2>Quem Somos</h2>
+                <p>A ABJuntos (Associação Beneficente Juntos) é uma associação sem fins lucrativos, que se propõe a juntar pessoas que tenham um pensamento em comum de ajudar àqueles que precisam, Hoje vivemos dias em que as pessoas se relacionam e interagem de uma forma rápida e global por meio da Internet, sendo assim, temos a visão de que a forma mais eficiente de juntar pessoas, de vários credos e diversas formas de pensamento, mas que compartilham de um mesmo sentimento de ajudar ao próximo, seja através desse site e do uso de redes sociais.</p>
+            </div>
+
+            <div class="mission-vision">
+                <div class="mv-card">
+                    <h3><i class="fas fa-bullseye"></i> Missão</h3>
+                    <p>Juntar pessoas para ajudar outras pessoas</p>
+                </div>
+                <div class="mv-card">
+                    <h3><i class="fas fa-eye"></i> Visão</h3>
+                    <p> Ajudar a quem precisa, trazendo um sentimento de realização às pessoas que se unem para fazer o bem.</p>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin-top: 60px;">Nossa Equipe</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="{% static 'images/jorge.png' %}" alt="Jorge">
+                    <h4>Jorge Costa</h4>
+                    <p>Presidente</p>
+                </div>
+                <div class="team-member">
+                    <img src="{% static 'images/Max.jpeg' %}" alt="Maxuel">
+                    <h4>Maxwell Coelho</h4>
+                    <p>Coordenador de Cestas Básicas</p>
+                </div>
+                <div class="team-member">
+                    <img src="{% static 'images/Edilson.jpeg' %}" alt="Edilson">
+                    <h4>Edilson Gomes</h4>
+                    <p>Coordenador de Reformas</p>
+            </div>
+        </section>
+    </main>
+{% endblock %}

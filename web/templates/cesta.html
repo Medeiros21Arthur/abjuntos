@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+
+{% block title %}Cesta Básica | ABJUNTOS{% endblock %}
+
+{% block content %}
+<header class="page-header">
+     <div style="padding: 35px; margin-top: 35px;">
+    <h1>Cesta Básica</h1>
+</header>
+    <style>
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        header.hero {
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+
+
+        /* Manifesto Content */
+        .manifesto-intro {
+            background-color: #ffffff;
+            padding: 3rem;
+            border-radius: 2.5rem;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+
+        .manifesto-intro p {
+            font-size: 1.15rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            text-align: center;       }
+
+        .highlight-quote {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #b91c1c;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #fee2e2;
+            border-bottom: 1px solid #fee2e2;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+
+        /* Grid de Cotas */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid #f1f5f9;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #f87171;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 { font-size: 1.3rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; }
+
+        .list-items { list-style: none; margin-bottom: 1.5rem; flex-grow: 1; text-align: left; }
+        .list-items li { display: flex; align-items: flex-start; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .heart-icon { color: #ef4444; margin-right: 0.75rem; flex-shrink: 0; }
+
+        /* Secondary Message Box */
+        .community-box {
+            background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+            border-radius: 3rem;
+            padding: 4rem 2rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .community-box h2 { font-size: 2.25rem; font-weight: 800; margin-bottom: 1.5rem; }
+        .community-box p { font-size: 1.2rem; color: #fecaca; max-width: 800px; margin: 0 auto; }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 1.25rem 3rem;
+            font-weight: 700;
+            border-radius: 1.25rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .btn-primary { background-color: #ef4444; color: white; margin-bottom: 1rem; }
+        .btn-primary:hover { background-color: #dc2626; transform: scale(1.05); }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item { text-align: center; }
+        .stat-number { display: block; font-size: 1.5rem; font-weight: 800; color: #1e293b; }
+        .stat-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; }
+
+    </style>
+</head>
+<body>
+
+        <!-- Texto Manifesto -->
+        <section class="manifesto-intro">
+            <p>
+                “Ajudar pessoas é uma obrigação de todos, alimentar pessoas que passam por dificuldades  é um prazer de poucos, e agradeço a Deus por essa oportunidade.”            </p>
+            <p> <strong>Maxuell Coelho - Coordenador do Projeto</strong></p>
+            
+            <div class="highlight-quote">
+                Nós da Associação ABJuntos resolvemos procurar pessoas que pensam como nós. A força de pessoas voltadas para a solução de um problema se torna maior na medida que outras pessoas se juntam formando assim uma grande corrente humanitária, quanto mais pessoas interessadas em ajudar, maior será a nossa força.
+            </div>
+
+            <p>
+        	Alimentar quem tem fome é uma tarefa fácil quando aplicamos dentro de nossas casas, sabemos que não faltam alimentos para a população brasileira, dados internacionais mostram que 1/3 dos alimentos produzidos no mundo são desperdiçados, então qual seria o motivo de ainda haverem pessoas com dificuldade de se alimentar todos os dias?  Seria correto dizer que a fome deveria ser combatida por todos os setores da sociedade, sejam elas: Poder Público, Empresas privadas ou pelo 3º Setor da sociedade (Associações filantrópicas)?  O Problema é de todos, e deveria ser tratado em conjunto, mas, em vez de ficarmos discutindo de quem é o dever, porque não nos antecipamos em nos mover em direção a diminuição desse mal que ainda acomete a muitos?
+            </p>
+        </section>
+
+        <!-- O Convite -->
+        <div class="community-box">
+            <h2>Formando a Corrente</h2>
+            <p>
+                "Mais valem 100.000 pessoas ajudando com R$ 1,00 por mês do que 100 pessoas doando R$ 1.000,00. Preferimos transmitir o sentimento de realização pelo prazer de ajudar para a maior quantidade de pessoas possível."
+            </p>
+            <div class="stats" style="margin-top: 3rem;">
+                <div class="stat-item"><span class="stat-number" style="color: white;">100%</span><span class="stat-label" style="color: #fecaca;">Transparência</span></div>
+                <div class="stat-item"><span class="stat-number" style="color: white;">Foco</span><span class="stat-label" style="color: #fecaca;">Dignidade Social</span></div>
+                <div class="stat-item"><span class="stat-number" style="color: white;">União</span><span class="stat-label" style="color: #fecaca;">Braços que alcançam</span></div>
+            </div>
+        </div>
+
+        <!-- Níveis de Apoio -->
+        <div class="grid grid-3">
+            <div class="card">
+                <span class="badge" style="background: #f1f5f9; color: #475569;">Cota Amigo</span>
+                <h3>Cesto Solidário</h3>
+                <ul class="list-items">
+                    <li><span class="heart-icon">❤</span> Alimentos secos essenciais</li>
+                    <li><span class="heart-icon">❤</span> Apoio a famílias pequenas</li>
+                    <li><span class="heart-icon">❤</span> Relatórios de entrega</li>
+                </ul>
+            </div>
+
+            <div class="card" style="border-color: #ef4444;">
+                <span class="badge" style="background: #ef4444; color: white;">Cota Família</span>
+                <h3>Cesto Esperança</h3>
+                <ul class="list-items">
+                    <li><span class="heart-icon">❤</span> Alimentação completa mensal</li>
+                    <li><span class="heart-icon">❤</span> Kit Higiene incluído</li>
+                    <li><span class="heart-icon">❤</span> Reforço nutricional</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="badge" style="background: #f1f5f9; color: #475569;">Cota Vizinho</span>
+                <h3>Cesto Comunidade</h3>
+                <ul class="list-items">
+                    <li><span class="heart-icon">❤</span> Suporte a múltiplas famílias</li>
+                    <li><span class="heart-icon">❤</span> Suplementação infantil</li>
+                    <li><span class="heart-icon">❤</span> Acompanhamento social</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Encerramento -->
+        <section class="cta-section">
+            <p style="margin-bottom: 2rem; color: #64748b; font-style: italic;">
+                "Não somos aqueles que vão resolver o problema da fome no mundo, mas, aonde nossos braços alcançarem, estaremos levando cestas básicas para o alívio de mais uma família."
+            </p>
+            <h2 style="margin-bottom: 2rem; font-weight: 800; color: #1e293b;">Vamos convidar amigos, parentes e vizinhos para se juntarem a nós!</h2>
+        </section>
+    </div>
+
+{% endblock %}
